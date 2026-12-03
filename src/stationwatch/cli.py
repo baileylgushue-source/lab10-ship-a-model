@@ -65,7 +65,7 @@ def sweep():
         "test_metrics": metadata["test_metrics"],
     }
 
-    Path("reports/final.json").write_text(json.dumps(final, indent=2) + "\\n")
+    Path("reports/final.json").write_text(json.dumps(final, indent=2) + "\n")
 
     print(results[["model_type", "seed", "C", "max_depth", "f1"]])
     print("Saved", len(results), "runs")

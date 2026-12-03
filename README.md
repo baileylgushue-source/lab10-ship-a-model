@@ -106,8 +106,6 @@ Although the random forest achieved a slightly higher F1
 score in some experiments, logistic regression produced
 the same score across all three seeds.
 
-I chose logistic regression with C = 10.0 because its
-results were more consistent in these experiments.
 | Model | Mean F1 | Minimum F1 | Maximum F1 |
 | --- | --- | --- | --- |
 | Logistic regression | 0.6500 | 0.6500 | 0.6500 |
@@ -180,7 +178,7 @@ python -m ruff check .
 python -m pytest
 ```
 
-All 18 tests passed during local testing.
+All 21 tests passed during local testing.
 
 ## Limitations
 
