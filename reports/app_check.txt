@@ -1,0 +1,40 @@
+StationWatch Application Checks
+
+Check 1: Valid prediction
+Model version: v0002
+Hour: 8
+Weekday: 0
+Temperature: 20
+Rainfall: 0
+Station capacity: 23
+Bikes currently available: 3
+Event nearby: 1
+Minutes since restock: 360
+
+Actual output:
+Chance of running empty: 95.52%
+Warning: Station may run out of bikes.
+Model version: v0002
+
+Result: PASS
+
+Check 2: Invalid input
+Station capacity: 23
+Bikes currently available: 300
+All other inputs remained unchanged.
+
+Actual output:
+Error: Bikes available must be a whole number within capacity.
+
+Result: PASS
+
+Check 3: Nonexistent model version
+MODEL_ROOT=registry
+MODEL_VERSION=v9999
+
+Actual output:
+Error: Cannot load model version v9999: Version v9999 not found. Available versions: v0001, v0002
+
+Result: PASS
+
+All three application checks passed.
