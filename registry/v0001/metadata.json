@@ -1,0 +1,50 @@
+{
+  "settings": {
+    "seed": 42,
+    "model_type": "logistic",
+    "C": 1.0,
+    "max_depth": 6,
+    "threshold": 0.5,
+    "runs_dir": "runs",
+    "registry_dir": "registry"
+  },
+  "split_seed": 42,
+  "data_fingerprint": "556070d848212e2da87976755ae989b18e4d6225089e7308218867871cb8434c",
+  "code_version": "e501be8408e992332a5940f626d4512d8603b49b",
+  "metrics": {
+    "accuracy": 0.8358333333333333,
+    "precision": 0.7042801556420234,
+    "recall": 0.5993377483443708,
+    "f1": 0.6475849731663685,
+    "roc_auc": 0.8926274723815986,
+    "confusion_matrix": [
+      [
+        822,
+        76
+      ],
+      [
+        121,
+        181
+      ]
+    ]
+  },
+  "baseline_metrics": {
+    "accuracy": 0.7483333333333333,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "confusion_matrix": [
+      [
+        898,
+        0
+      ],
+      [
+        302,
+        0
+      ]
+    ]
+  },
+  "version": "v0001",
+  "model_hash": "9f7587300181a596b812e8171e75bdfa8ff12f428f52486c9a57e8fe0e336e22"
+}
