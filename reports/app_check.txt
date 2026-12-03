@@ -1,3 +1,6 @@
+Startup output:
+StationWatch started with model v0002
+
 StationWatch Application Checks
 
 Check 1: Valid prediction

@@ -25,3 +25,9 @@ def test_missing_model_version(monkeypatch):
 
     with pytest.raises(SystemExit, match="Cannot load model"):
         main()
+
+
+def test_missing_input():
+    result = predict(None, None, 8, 0, 20, 0, 23, None, 1, 360)
+
+    assert result == "Error: bikes_now is required."

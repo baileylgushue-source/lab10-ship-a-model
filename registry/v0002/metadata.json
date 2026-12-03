@@ -63,5 +63,13 @@
     ]
   },
   "version": "v0002",
-  "model_hash": "13fb135dd08bffeafa810bfde4e9c9feafd9d2e8e165efb31b79ec82414c07c4"
+  "model_hash": "13fb135dd08bffeafa810bfde4e9c9feafd9d2e8e165efb31b79ec82414c07c4",
+  "library_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.4",
+    "gradio": "6.33.0"
+  }
 }

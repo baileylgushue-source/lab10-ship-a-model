@@ -1,5 +1,6 @@
 import hashlib
 import json
+from importlib.metadata import version as library_version
 from pathlib import Path
 
 import joblib
@@ -43,6 +44,17 @@ def save_model(model, metadata, root):
     metadata = {
         **metadata,
         "version": version,
+        "library_versions": {
+            name: library_version(name)
+            for name in (
+                "numpy",
+                "pandas",
+                "scikit-learn",
+                "joblib",
+                "PyYAML",
+                "gradio",
+            )
+        },
         "model_hash": model_hash(path),
     }
 

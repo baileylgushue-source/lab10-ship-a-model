@@ -1,4 +1,5 @@
 import argparse
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -51,6 +52,20 @@ def sweep():
 
     Path("reports").mkdir(exist_ok=True)
     results.to_csv("reports/results.csv", index=False)
+
+    metadata_path = Path(base.registry_dir) / "v0002" / "metadata.json"
+    metadata = json.loads(metadata_path.read_text())
+
+    final = {
+        "version": metadata["version"],
+        "settings": metadata["settings"],
+        "split_seed": metadata["split_seed"],
+        "data_fingerprint": metadata["data_fingerprint"],
+        "validation_metrics": metadata["metrics"],
+        "test_metrics": metadata["test_metrics"],
+    }
+
+    Path("reports/final.json").write_text(json.dumps(final, indent=2) + "\\n")
 
     print(results[["model_type", "seed", "C", "max_depth", "f1"]])
     print("Saved", len(results), "runs")
