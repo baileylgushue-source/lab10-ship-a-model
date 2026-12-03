@@ -58,7 +58,7 @@ def evaluate(model, data, threshold):
     }
 
 
-def train_baseline(config, train, validation):
+def train_baseline(config, train, validation, split_seed=None):
     model = DummyClassifier(strategy="most_frequent")
     model.fit(train[FEATURES], train[TARGET])
 
@@ -70,6 +70,7 @@ def train_baseline(config, train, validation):
     log_run(
         {
             "settings": settings,
+            "split_seed": config.seed if split_seed is None else split_seed,
             "data_fingerprint": data_fingerprint(train),
             "code_version": code_version(),
             "metrics": metrics,
@@ -80,7 +81,7 @@ def train_baseline(config, train, validation):
     return model, metrics
 
 
-def train_model(config, train, validation):
+def train_model(config, train, validation, split_seed=None):
     model = build_model(config)
     model.fit(train[FEATURES], train[TARGET])
 
@@ -89,6 +90,7 @@ def train_model(config, train, validation):
     log_run(
         {
             "settings": asdict(config),
+            "split_seed": config.seed if split_seed is None else split_seed,
             "data_fingerprint": data_fingerprint(train),
             "code_version": code_version(),
             "metrics": metrics,
