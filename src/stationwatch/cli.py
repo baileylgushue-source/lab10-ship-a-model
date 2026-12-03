@@ -58,11 +58,45 @@ def sweep():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["sweep"])
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    commands.add_parser("sweep")
+
+    for command in ["train", "config"]:
+        options = commands.add_parser(command)
+        options.add_argument("--config", default="configs/base.yaml")
+        options.add_argument("--seed", type=int)
+        options.add_argument("--model-type", choices=["logistic", "forest"])
+        options.add_argument("--C", type=float)
+        options.add_argument("--max-depth", type=int)
+        options.add_argument("--threshold", type=float)
+        options.add_argument("--runs-dir")
+        options.add_argument("--registry-dir")
+
     args = parser.parse_args()
 
-    if args.command == "sweep":
-        sweep()
+    try:
+        if args.command == "sweep":
+            sweep()
+            return
+
+        overrides = {
+            key: value
+            for key, value in vars(args).items()
+            if key not in ("command", "config") and value is not None
+        }
+
+        config = load_config(args.config, overrides)
+
+        if args.command == "config":
+            print(config)
+        elif args.command == "train":
+            train, validation, _ = split_data(config)
+            _, metrics = train_model(config, train, validation, config.seed)
+            print(metrics)
+
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":
